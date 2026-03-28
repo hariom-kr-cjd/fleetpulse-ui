@@ -1,0 +1,94 @@
+<div class="detail-container">
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading && trip">
+    <div class="detail-header">
+      <button mat-icon-button routerLink="/fleet-manager/trips">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h2>Trip {{ trip.tripNumber }}</h2>
+      <app-status-badge [status]="trip.status"></app-status-badge>
+    </div>
+
+    <!-- Map -->
+    <mat-card class="map-card">
+      <mat-card-header>
+        <mat-card-title>Route Map</mat-card-title>
+        <mat-card-subtitle>
+          <span class="legend-item"><span class="dot green"></span> Origin</span>
+          <span class="legend-item"><span class="dot red"></span> Destination</span>
+          <span class="legend-item"><span class="dot blue"></span> Checkpoints</span>
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <app-map-viewer
+          [markers]="mapMarkers"
+          [center]="[trip.origin.lat, trip.origin.lng]"
+          [zoom]="10">
+        </app-map-viewer>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Trip Info -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>Trip Information</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Trip Number</span>
+            <span class="info-value">{{ trip.tripNumber }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Status</span>
+            <app-status-badge [status]="trip.status"></app-status-badge>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Driver</span>
+            <span class="info-value">{{ driverName }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Vehicle</span>
+            <span class="info-value">{{ vehicleInfo }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Origin</span>
+            <span class="info-value">{{ trip.origin.address }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Destination</span>
+            <span class="info-value">{{ trip.destination.address }}</span>
+          </div>
+          <div class="info-item full-width" *ngIf="trip.notes">
+            <span class="info-label">Notes</span>
+            <span class="info-value">{{ trip.notes }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Timeline -->
+    <mat-card class="timeline-card" *ngIf="trip.timeline?.length">
+      <mat-card-header>
+        <mat-card-title>Timeline</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item *ngFor="let event of trip.timeline">
+            <mat-icon matListItemIcon>schedule</mat-icon>
+            <span matListItemTitle>{{ event.action }}</span>
+            <span matListItemLine>{{ event.timestamp | date: 'medium' }}</span>
+            <span matListItemLine *ngIf="event.note">{{ event.note }}</span>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </ng-container>
+
+  <div *ngIf="!loading && !trip" class="empty-state">
+    Trip not found.
+  </div>
+</div>

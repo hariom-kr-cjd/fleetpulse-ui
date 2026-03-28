@@ -1,0 +1,84 @@
+<div class="active-trip-container">
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && !trip" class="empty-state">
+    <p>Trip not found.</p>
+    <button mat-button routerLink="/driver">Back to My Trips</button>
+  </div>
+
+  <div *ngIf="!loading && trip" class="trip-layout">
+    <div class="main-content">
+      <div class="map-section">
+        <app-map-viewer
+          [markers]="markers"
+          [center]="mapCenter"
+          [zoom]="12">
+        </app-map-viewer>
+      </div>
+
+      <mat-card class="trip-detail-card">
+        <mat-card-header>
+          <mat-card-title>{{ trip.tripNumber }}</mat-card-title>
+          <app-status-badge [status]="trip.status"></app-status-badge>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="detail-row">
+            <span class="label">Origin</span>
+            <span class="value">{{ trip.origin.address }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Destination</span>
+            <span class="value">{{ trip.destination.address }}</span>
+          </div>
+          <div class="detail-row" *ngIf="trip.distance">
+            <span class="label">Distance</span>
+            <span class="value">{{ trip.distance }} km</span>
+          </div>
+          <div class="detail-row" *ngIf="trip.checkpoints.length">
+            <span class="label">Checkpoints</span>
+            <span class="value">{{ trip.checkpoints.length }}</span>
+          </div>
+          <div class="detail-row" *ngIf="trip.notes">
+            <span class="label">Notes</span>
+            <span class="value">{{ trip.notes }}</span>
+          </div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button
+            mat-raised-button
+            color="accent"
+            (click)="markCheckpoint()"
+            [disabled]="trip.status !== 'in_progress'">
+            <mat-icon>flag</mat-icon>
+            Mark Checkpoint
+          </button>
+          <button
+            mat-raised-button
+            color="warn"
+            (click)="completeTrip()"
+            [disabled]="trip.status !== 'in_progress'">
+            <mat-icon>check_circle</mat-icon>
+            Complete Trip
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <div class="timeline-sidebar">
+      <h3>Timeline</h3>
+      <mat-list>
+        <mat-list-item *ngFor="let entry of timelineEntries">
+          <mat-icon matListItemIcon>schedule</mat-icon>
+          <div matListItemTitle>{{ entry.action }}</div>
+          <div matListItemLine>{{ entry.timestamp | date:'medium' }}</div>
+          <div matListItemLine *ngIf="entry.note">{{ entry.note }}</div>
+        </mat-list-item>
+        <mat-list-item *ngIf="timelineEntries.length === 0">
+          <div matListItemTitle class="no-entries">No timeline entries yet.</div>
+        </mat-list-item>
+      </mat-list>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+.trip-list-container {
+  padding: 24px;
+  position: relative;
+  min-height: calc(100vh - 120px);
+}
+
+.page-title {
+  color: #e0e0e0;
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+::ng-deep .mat-mdc-tab-group {
+  margin-bottom: 16px;
+
+  .mat-mdc-tab-labels {
+    background: #1e1e3a;
+    border-radius: 8px 8px 0 0;
+  }
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.table-wrapper {
+  background: #1e1e3a;
+  border: 1px solid #2a2a5a;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.trip-table {
+  width: 100%;
+  background: transparent;
+
+  th {
+    color: #9e9eb8;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom-color: #2a2a5a;
+  }
+
+  td {
+    color: #e0e0e0;
+    border-bottom-color: #2a2a5a;
+  }
+}
+
+.clickable-row {
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(124, 124, 255, 0.05);
+  }
+}
+
+::ng-deep .mat-mdc-paginator {
+  background: #1e1e3a;
+  color: #9e9eb8;
+  border-top: 1px solid #2a2a5a;
+}
+
+.fab-button {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 10;
+}

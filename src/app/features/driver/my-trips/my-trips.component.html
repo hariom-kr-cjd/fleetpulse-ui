@@ -1,0 +1,57 @@
+<div class="my-trips-container">
+  <div class="header">
+    <h2>My Trips</h2>
+    <mat-slide-toggle
+      [checked]="isAvailable"
+      (change)="toggleAvailability()"
+      color="primary">
+      {{ isAvailable ? 'Available' : 'Unavailable' }}
+    </mat-slide-toggle>
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && trips.length === 0" class="empty-state">
+    <mat-icon>directions_car</mat-icon>
+    <p>No trips assigned at the moment.</p>
+  </div>
+
+  <div class="trips-list" *ngIf="!loading">
+    <mat-card
+      *ngFor="let trip of trips"
+      class="trip-card"
+      [class.clickable]="trip.status === 'in_progress'"
+      (click)="openTrip(trip)">
+      <mat-card-header>
+        <mat-card-title>{{ trip.tripNumber }}</mat-card-title>
+        <app-status-badge [status]="trip.status"></app-status-badge>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="trip-route">
+          <div class="route-point">
+            <mat-icon class="origin-icon">trip_origin</mat-icon>
+            <span>{{ trip.origin.address }}</span>
+          </div>
+          <div class="route-point">
+            <mat-icon class="dest-icon">place</mat-icon>
+            <span>{{ trip.destination.address }}</span>
+          </div>
+        </div>
+        <div class="trip-meta" *ngIf="trip.distance">
+          <span>{{ trip.distance }} km</span>
+        </div>
+      </mat-card-content>
+      <mat-card-actions *ngIf="trip.status === 'pending'">
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="startTrip(trip); $event.stopPropagation()">
+          <mat-icon>play_arrow</mat-icon>
+          Start Trip
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

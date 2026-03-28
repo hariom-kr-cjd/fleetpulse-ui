@@ -1,0 +1,101 @@
+.profile-container {
+  padding: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+
+  h2 {
+    margin: 0 0 24px;
+    color: #e0e0e0;
+    font-size: 24px;
+  }
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.profile-card {
+  background: #1e1e3a;
+  border: 1px solid #2a2a5a;
+  border-radius: 8px;
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #2a2a5a;
+}
+
+.avatar-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #42a5f5;
+}
+
+.user-info {
+  h3 {
+    margin: 0 0 4px;
+    color: #e0e0e0;
+    font-size: 20px;
+  }
+
+  p {
+    margin: 0 0 8px;
+    color: #b0b0c0;
+    font-size: 14px;
+  }
+
+  mat-chip {
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  button {
+    align-self: flex-start;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+::ng-deep {
+  .profile-form {
+    .mat-mdc-form-field {
+      .mat-mdc-text-field-wrapper {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .mat-mdc-floating-label {
+        color: #808098;
+      }
+
+      .mat-mdc-input-element {
+        color: #e0e0e0;
+      }
+
+      .mdc-notched-outline__leading,
+      .mdc-notched-outline__notch,
+      .mdc-notched-outline__trailing {
+        border-color: #2a2a5a;
+      }
+    }
+  }
+}

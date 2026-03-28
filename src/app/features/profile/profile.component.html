@@ -1,0 +1,54 @@
+<div class="profile-container">
+  <h2>Profile</h2>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <mat-card class="profile-card" *ngIf="!loading && user">
+    <mat-card-content>
+      <div class="user-header">
+        <mat-icon class="avatar-icon">account_circle</mat-icon>
+        <div class="user-info">
+          <h3>{{ user.name }}</h3>
+          <p>{{ user.email }}</p>
+          <mat-chip-listbox>
+            <mat-chip highlighted color="primary">{{ user.role }}</mat-chip>
+          </mat-chip-listbox>
+        </div>
+      </div>
+
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" />
+          <mat-error *ngIf="profileForm.get('name')?.hasError('required')">
+            Name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone</mat-label>
+          <input matInput formControlName="phone" />
+          <mat-error *ngIf="profileForm.get('phone')?.hasError('required')">
+            Phone is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>New Password (optional)</mat-label>
+          <input matInput type="password" formControlName="password" />
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="profileForm.invalid || saving">
+          <mat-spinner *ngIf="saving" diameter="20"></mat-spinner>
+          <span *ngIf="!saving">Update Profile</span>
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
