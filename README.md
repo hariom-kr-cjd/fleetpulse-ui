@@ -1,27 +1,59 @@
-# FleetpulseUi
+# FleetPulse UI
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.11.
+Fleet & Driver Management Dashboard — Angular 15 SPA.
 
-## Development server
+![CI](https://github.com/hariom-kr-cjd/fleetpulse-ui/actions/workflows/ci.yml/badge.svg)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Tech Stack
+- **Framework:** Angular 15
+- **UI Library:** Angular Material 15
+- **Maps:** Leaflet.js
+- **Charts:** Chart.js / ng2-charts
+- **Styling:** SCSS with dark theme
 
-## Code scaffolding
+## Features
+- JWT authentication with role-based routing (admin, fleet_manager, driver)
+- **Admin Dashboard:** KPI cards, fleet map, user management (CRUD/search/filter), audit log
+- **Fleet Manager Dashboard:** trip management (create/list/detail), driver directory, vehicle registry
+- **Driver Dashboard:** assigned trips, active trip view (map + timeline), trip history
+- **Analytics:** trips by status, vehicle utilization, driver performance charts
+- **Notifications:** real-time unread count, paginated notification list
+- **Profile:** edit name, phone, password
+- Lazy-loaded feature modules (9 chunks)
+- Reusable shared components: Layout, MapViewer, DataTable, StatusBadge, ConfirmDialog
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Getting Started
 
-## Build
+```bash
+# Install dependencies
+npm install --legacy-peer-deps
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+# Start dev server
+ng serve
 
-## Running unit tests
+# Build for production
+ng build --configuration production
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Navigate to `http://localhost:4200`. Requires fleetpulse-api running on port 3000.
 
-## Running end-to-end tests
+## Architecture
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```
+src/app/
+├── core/           # AuthService, guards, interceptors, API service
+├── shared/         # Layout, MapViewer, DataTable, pipes, directives
+└── features/
+    ├── auth/       # Login & Register
+    ├── admin/      # Dashboard, user management, audit log
+    ├── fleet-manager/  # Trips, drivers, vehicles
+    ├── driver/     # My trips, active trip, history
+    ├── analytics/  # Charts
+    ├── notifications/  # Notification list
+    └── profile/    # User profile
+```
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Related Repos
+- [fleetpulse-api](https://github.com/hariom-kr-cjd/fleetpulse-api) — Node.js REST API
+- [fleetpulse-notifications](https://github.com/hariom-kr-cjd/fleetpulse-notifications) — Kotlin/Ktor notification service
+- [fleetpulse-infra](https://github.com/hariom-kr-cjd/fleetpulse-infra) — Docker orchestration
